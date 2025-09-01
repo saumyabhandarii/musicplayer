@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player with Lyrics</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    .player {
+      max-width: 500px;
+      margin: auto;
+      background: #222;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+    .songimg {
+      width: 200px;
+      border-radius: 10px;
+    }
+    h1 {
+      margin: 15px 0 5px;
+    }
+    p {
+      color: #bbb;
+      margin-bottom: 15px;
+    }
+    audio {
+      width: 100%;
+      margin: 15px 0;
+    }
+    .lyrics {
+      max-height: 200px;
+      overflow-y: auto;
+      text-align: left;
+      padding: 10px;
+      border-top: 1px solid #444;
+      margin-top: 15px;
+    }
+    .line {
+      color: #aaa;
+      margin: 5px 0;
+      transition: 0.3s;
+    }
+    .active {
+      color: #fff;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="player">
+    <!-- Song image -->
+    <img src="song.webp" alt="song image" class="songimg">
+    <h1>Despacito</h1>
+    <p>Luis Fonsi, Daddy Yankee ft. Justin Bieber</p>
+
+    <!-- Audio -->
+    <audio id="audio" controls>
+      <source src="Justin-Bieber-Despacito-Lyrics-⧸-Letra-ft.-Luis-Fonsi-Daddy-Yankee-TfkP5ubz1z4-140-audio-only-1733648957id.mp3" type="audio/mpeg">
+      Your browser does not support the audio tag.
+    </audio>
+
+    <!-- Lyrics -->
+    <div class="lyrics" id="lyrics">
+      <div class="line" data-time="0">[Intro: Justin Bieber]</div>
+      <div class="line" data-time="5">Come on over in my direction</div>
+      <div class="line" data-time="10">So thankful for that, it's such a blessin', yeah</div>
+      <div class="line" data-time="15">Turn every situation into Heaven, yeah</div>
+      <div class="line" data-time="22">Oh, you are</div>
+      <div class="line" data-time="25">My sunrise on the darkest day</div>
+      <div class="line" data-time="30">Got me feelin' some kind of way</div>
+      <div class="line" data-time="36">Make me wanna savor every moment slowly, slowly</div>
+      <div class="line" data-time="43">Oh, you fit me, tailor-made love, how you put it on</div>
+      <div class="line" data-time="50">Got the only key, know how to turn it on</div>
+      <div class="line" data-time="57">The way you nibble on my ear, the only words I wanna hear</div>
+      <div class="line" data-time="65">Baby, take it slow so we can last long</div>
+      <div class="line" data-time="72">— Lyrics continue…</div>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById("audio");
+    const lines = document.querySelectorAll(".line");
+
+    audio.addEventListener("timeupdate", () => {
+      const currentTime = audio.currentTime;
+
+      lines.forEach((line, i) => {
+        const start = parseFloat(line.getAttribute("data-time")) || 0;
+        const next = i < lines.length - 1 ? parseFloat(lines[i+1].getAttribute("data-time")) : Infinity;
+
+        if (currentTime >= start && currentTime < next) {
+          line.classList.add("active");
+          line.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          line.classList.remove("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
